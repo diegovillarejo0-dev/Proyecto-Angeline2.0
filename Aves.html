@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aves</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Aves</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">Inicio</a></li>
+                    <li><a href="Mamíferos.html">Mamíferos</a></li>
+                    <li><a href="Aves.html">Aves</a></li>
+                    <li><a href="Reptiles.html">Reptiles</a></li>
+                    <li><a href="Especies en peligro.html">Especies en peligro</a></li>
+                    <li><a href="flamingos.html">Flamingos</a></li>
+                    <li><a href="Equipo.html">Nuestro equipo</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="content-section">
+            <h2>Aves</h2>
+            <p style="text-align: center; font-size: 1.2em; max-width: 800px; margin: 0 auto;">
+                Las aves son animales que podemos encontrar en casi todo el mundo, desde los bosques y las selvas hasta las ciudades y las playas. Se caracterizan por tener el cuerpo cubierto de plumas, un pico y dos alas. Son animales de sangre caliente, respiran por pulmones y se reproducen poniendo huevos. Aunque muchas aves pueden volar, existen algunas, como los pingüinos y las avestruces, que no pueden hacerlo.
+Hay aves de muchos tamaños y colores, como los loros, las águilas, los colibríes, los búhos y los flamencos. Cada una tiene características especiales que le ayudan a sobrevivir. Algunas se alimentan de semillas y frutas, mientras que otras comen insectos, peces o pequeños animales.
+            </p>
+
+            <div class="carousel">
+  <div class="slides fade">
+    <img src="https://www.pbs.org/wnet/nature/files/2021/09/pexels-pixabay-60692-scaled.jpg" alt="avestruces 1">
+  </div>
+  <div class="slides fade">
+    <img src="https://i0.wp.com/parquelamexicana.mx/wp-content/uploads/2024/10/Captura-de-pantalla-2024-10-07-a-las-12.51.26%E2%80%AFa.m.png?fit=1144%2C758&ssl=1" alt="colibrí 2">
+  </div>
+  <div class="slides fade">
+    <img src="https://i.pinimg.com/736x/64/04/c5/6404c5c2f9086b043489e93e88311e33.jpg" alt="Tucan 3">
+  </div>
+  <div class="slides fade">
+    <img src="https://static.nationalgeographicla.com/files/styles/image_3200/public/11240321653_dd01bf61e7_o.webp?w=1600&h=900" alt="pingüino 4">
+  </div>
+  
+
+  <!-- Controles -->
+  <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+  <a class="next" onclick="plusSlides(1)">&#10095;</a>
+</div>
+
+<!-- Puntos indicadores -->
+<div class="dots-container">
+  <span class="dot" onclick="currentSlide(1)"></span>
+  <span class="dot" onclick="currentSlide(2)"></span>
+  <span class="dot" onclick="currentSlide(3)"></span>
+  <span class="dot" onclick="currentSlide(4)"></span>
+  <span class="dot" onclick="currentSlide(5)"></span>
+</div>
+
+<script>
+let slideIndex = 0;
+let slideTimer;
+
+function showSlides() {
+  const slides = document.getElementsByClassName("slides");
+  const dots = document.getElementsByClassName("dot");
+
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+  slideIndex++;
+  if (slideIndex > slides.length) { slideIndex = 1 }
+
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active-dot", "");
+  }
+
+  slides[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " active-dot";
+  slideTimer = setTimeout(showSlides, 4000); // cada 4 segundos
+}
+
+function plusSlides(n) {
+  clearTimeout(slideTimer);
+  slideIndex += n - 1;
+  showSlides();
+}
+
+function currentSlide(n) {
+  clearTimeout(slideTimer);
+  slideIndex = n - 1;
+  showSlides();
+}
+
+document.addEventListener("DOMContentLoaded", showSlides);
+</script>
+
+
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Coffe Shop. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
